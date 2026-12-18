@@ -1,11 +1,9 @@
 <!---
-Copyright 2022 Yucheng Liu. GNU GPL3 license.
-GNU GPL3 license copy: https://www.gnu.org/licenses/gpl-3.0.txt
-First added by username: liu-yucheng
-Last updated by username: liu-yucheng
---->
+Copyright 2021-2026 Yucheng Liu. Under the AGPL 3.0 License.
+AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
+-->
 
-# AIDesign-OpenToolchain
+# AIDesign-OpenToolChain
 
 AIDesign open toolchain AI research application collection.
 
@@ -13,9 +11,10 @@ AIDesign open toolchain AI research application collection.
 
 ![README-Assets/Logo.png](README-Assets/OpenToolchain-Logo-Res-512.png)
 
-The AIDesign-OpenToolchain logo.
+The AIDesign-OpenToolChain logo.
 
-PNG format. Resolution 512 by 512.
+PNG format.
+Resolution 512 by 512.
 
 Designed in honor of the [GNU project](https://www.gnu.org).
 
@@ -23,7 +22,7 @@ The lower-left to upper-right diagonal is an abstraction and approximation of th
 
 # Application Collection Version
 
-- Latest version: `1.1.0`
+- Latest version: `2.0.0`
 
 # Introduction
 
@@ -33,33 +32,50 @@ English: [English](#aidesign-opentoolchain-introduction)
 
 Simplified Chinese: [简体中文](#aidesign开放工具链简介)
 
-## AIDesign-OpenToolChain-Introduction
+## AIDesign-OpenToolChain Introduction
 
-AIDesign Open Toolchain is a collection of [free software](https://www.gnu.org/philosophy/free-sw.html) AI research applications. These applications are all released under the GNU GPL3 license. These applications have the following primary functions.
+AIDesign-OpenToolChain is a collection of [free software](https://www.gnu.org/philosophy/free-sw.html) AI research
+applications.
 
-1. Preprocessing AI training datasets
-2. Creating, training, and tuning AI (GAN) models
-3. Postprocessing AI training results
+Each application uses `uv` with Python 3.12 and has its own repository.
 
-Currently, this toolchain consists of the following applications.
+The primary functions of the collection are:
 
-1. [AIDesign-Widgets](https://github.com/liu-yucheng/AIDesign-Widgets). Can be used for preprocessing AI training datasets.
-2. [AIDesign-GAN](https://github.com/liu-yucheng/AIDesign-GAN). Can be used for creating, training, and tuning AI (GAN) models. Features my "Fair Predictive Alternating SGD" GAN training algorithm.
-3. [AIDesign-Blend](https://github.com/liu-yucheng/AIDesign-Blend). Can be used for postprocessing AI training results.
+1. Preprocessing AI training datasets.
+2. Creating, training, and tuning AI models.
+3. Postprocessing AI training results.
+
+The collection contains the following applications:
+
+1. [AIDesign-Widgets](https://github.com/liu-yucheng/AIDesign-Widgets).
+   This application preprocesses AI training datasets.
+2. [AIDesign-GAN](https://github.com/liu-yucheng/AIDesign-GAN).
+   This application creates, trains, and exports GAN models with a ResNet resize-convolution design and the Fair
+   Predictive Alternating SGD training algorithm.
+3. [AIDesign-Blend](https://github.com/liu-yucheng/AIDesign-Blend).
+   This application postprocesses AI training results.
 
 ## AIDesign开放工具链简介
 
-AIDesign开放工具链是一个用于AI研究的[自由软件](https://www.gnu.org/philosophy/free-sw.zh-cn.html)应用合集。这些应用都是以GNU GPL3的许可证来发布。这些应用有以下主要功能。
+AIDesign开放工具链是一个用于AI研究的[自由软件](https://www.gnu.org/philosophy/free-sw.zh-cn.html)应用合集。
 
-1. 预处理人工智能模型的训练集
-2. 创建、训练、和调试人工智能（对抗生成网络）模型
-3. 对人工智能训练结果进行后期处理
+每个应用都使用 `uv` 和 Python 3.12，并且各自位于独立的仓库中。
 
-目前，此工具链一共包含如下几个应用。
+这些应用有以下主要功能：
 
-1. [AIDesign-Widgets](https://github.com/liu-yucheng/AIDesign-Widgets). 可用于预处理人工智能模型的训练集。
-2. [AIDesign-GAN](https://github.com/liu-yucheng/AIDesign-GAN). 可用于创建、训练、和调试人工智能模型。推荐尝试我研发的“公平预测型交替梯度下降”对抗生成网络训练算法。
-3. [AIDesign-Blend](https://github.com/liu-yucheng/AIDesign-Blend). 可用于对人工智能训练结果进行后期处理。
+1. 预处理人工智能模型的训练集。
+2. 创建、训练和调试人工智能模型。
+3. 对人工智能训练结果进行后期处理。
+
+目前，此工具链包含以下应用：
+
+1. [AIDesign-Widgets](https://github.com/liu-yucheng/AIDesign-Widgets)。
+   此应用可用于预处理人工智能模型的训练集。
+2. [AIDesign-GAN](https://github.com/liu-yucheng/AIDesign-GAN)。
+   此应用可用于创建、训练和导出人工智能模型。
+   它使用 ResNet 调整尺寸卷积设计和公平预测型交替梯度下降训练算法。
+3. [AIDesign-Blend](https://github.com/liu-yucheng/AIDesign-Blend)。
+   此应用可用于对人工智能训练结果进行后期处理。
 
 # Miscellaneous
 
@@ -98,35 +114,20 @@ The version tags are on the main branch.
 
 ## Copyright
 
-### Short Version
+### Textual and Code Contents
 
 ```text
-Copyright (C) 2022 Yucheng Liu. GNU GPL3 license (GNU General Public License
-  Version 3).
-You should have and keep a copy of the above license. If not, please get it
-  from https://www.gnu.org/licenses/gpl-3.0.txt.
+Copyright (C) 2021-2026 Yucheng Liu. Under the AGPL 3.0 License.
+AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
 ```
 
-### Long Version
+- [The AGPL 3.0 License.](./LICENSE)
+
+### Non-textual or Non-code Contents
 
 ```text
-AIDesign-OpenToolchain, AIDesign open toolchain AI research application collection.
-Copyright (C) 2022 Yucheng Liu. GNU GPL3 license (GNU General Public License
-  Version 3).
-
-This program is free software: you can redistribute it and/or modify it under
-  the terms of the GNU General Public License as published by the Free
-  Software Foundation, either version 3 of the License, or (at your option)
-  any later version.
-
-This program is distributed in the hope that it will be useful, but WITHOUT
-  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
-  FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
-  more details.
-
-You should have received a copy of the GNU General Public License along with
-  this program. If not, see:
-  1. The LICENSE file in this repository.
-  2. https://www.gnu.org/licenses/#GPL.
-  3. https://www.gnu.org/licenses/gpl-3.0.txt.
+Copyright (C) 2021-2026 Yucheng Liu. Under the CC-BY-SA 4.0 License.
+CC-BY-SA 4.0 License: https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt .
 ```
+
+- [The CC-BY-SA 4.0 License.](./license-2)
