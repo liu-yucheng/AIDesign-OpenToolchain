@@ -22,7 +22,7 @@ The lower-left to upper-right diagonal is an abstraction and approximation of th
 
 # Application Collection Version
 
-- Latest version: `2.1.0`
+- Latest version: `2.1.1`
 
 # Introduction
 
