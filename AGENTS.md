@@ -101,14 +101,14 @@ A subagent that writes one of those languages follows that section of the guide.
 
 - This repository is the AIDesign-OpenToolChain collection and overview page for the AIDesign applications.
 - The repository contains `README.md`, `README-Assets/`, the documentation website in `docs/`, and its assets in
-  `docs-assets/`.
+  `docs/docs-assets/`.
   It does not contain Python source code, so it has no `pyproject.toml` or `.venv` environment.
 - The collection contains three applications: AIDesign-Pre-Modeling, AIDesign-In-Modeling, and AIDesign-Post-Modeling.
   Each application uses `uv` and Python 3.12 in its own repository.
 - Keep the application version in `README.md` consistent with the released version.
 - Keep the links to the application repositories, documentation pages, and licenses valid.
 - `docs/` holds the static documentation website starting at `docs/index.html`.
-- `docs-assets/` holds the website stylesheet and training result images.
+- `docs/docs-assets/` holds the website stylesheet, logo, and training result images inside the Pages root.
 - `AGENTS.md`, `CLAUDE.md`, and `__styles__/` are tracked in Git.
 - Use `gbu` for the release workflow when the task asks for a release.
 - Never report a result that the output files do not support.
