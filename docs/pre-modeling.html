@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-Modeling · AIDesign OpenToolChain</title>
+<link rel="stylesheet" href="../docs-assets/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">
+      <img src="../README-Assets/OpenToolchain-Logo-Res-512.png" alt="OpenToolChain logo">
+      <span>AIDesign OpenToolChain</span>
+    </a>
+    <nav class="site-nav" aria-label="Documentation navigation">
+      <a href="index.html">🏠 Overview</a>
+      <a href="workflow.html">🔄 Workflow</a>
+      <a class="active" aria-current="page" href="pre-modeling.html">🧪 Pre-Modeling</a>
+      <a href="in-modeling.html">🧠 In-Modeling</a>
+      <a href="post-modeling.html">🧩 Post-Modeling</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-main">
+  <section class="tool-hero">
+    <span class="tag tag-teal">🧪 Pre-Modeling · <code>aid-pre</code></span>
+    <h1>Build training-ready texture datasets.</h1>
+    <ul class="nested-list">
+      <li>🎯 <strong>Purpose</strong>: turn large source images or folders into enhanced, split,
+        augmented fragments.</li>
+      <li>📦 <strong>Package</strong>: <code>aid_pre</code> · Python 3.12 · managed by <code>uv</code>.</li>
+      <li>🚪 <strong>Entry point</strong>: <code>uv run aid-pre &lt;command&gt; ...</code>.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">🧱 Capabilities</h2>
+    <div class="card-grid">
+      <article class="card">
+        <h3>🔍 Enhancement and filters</h3>
+        <ul class="nested-list">
+          <li>🎚️ Per-channel contrast stretching and mean re-centering.</li>
+          <li>✨ Unsharp-mask feature enhancement.</li>
+          <li>🧹 Luminance, gradient, dark speck, and warmth quality filters.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>🧮 Multi-scale sampling</h3>
+        <ul class="nested-list">
+          <li>🔢 Integer area reduction across configured scale factors.</li>
+          <li>📐 Spread position sampling with spacing relaxation fallback.</li>
+          <li>🩻 Vein-rich stratified sampling for training fragments.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>🧩 Split and augmentation</h3>
+        <ul class="nested-list">
+          <li>🚧 Spatially disjoint train, validation, and test blocks.</li>
+          <li>🔄 Rotated block-role patterns between source images.</li>
+          <li>🪞 All eight dihedral variants saved for training fragments.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">🛠️ Workflow</h2>
+    <div class="code-panel">
+<pre><code>cd Pre-Modeling
+uv sync
+uv run aid-pre help
+# ⚙️ Edit .aid_pre_appdata/texture_dataset_config.json
+uv run aid-pre texture-dataset
+uv run aid-pre path-name generated_dataset</code></pre>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">📦 Dataset outputs</h2>
+    <ul class="nested-list">
+      <li>📁 <strong>Folder layout</strong>
+        <ul>
+          <li><code>train/&lt;class_name&gt;/</code> for augmented training PNG fragments.</li>
+          <li><code>val/&lt;class_name&gt;/</code> and <code>test/&lt;class_name&gt;/</code> for untouched
+            evaluation fragments.</li>
+        </ul>
+      </li>
+      <li>🧾 <strong>Manifest</strong>
+        <ul>
+          <li><code>manifest.json</code> records configuration, counts, feature summaries, and tool versions.</li>
+          <li>File names keep source, scale factor, block index, local index, and variant index.</li>
+        </ul>
+      </li>
+      <li>🖼️ <strong>Review aids</strong>
+        <ul>
+          <li>Preview sheets show representative fragments before training.</li>
+          <li>The log file records the displayed configuration and run messages.</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">🤝 Why it helps</h2>
+    <ul class="nested-list">
+      <li>🤖 <strong>AI agents</strong>
+        <ul>
+          <li>📄 One JSON configuration file makes dataset requests explicit and inspectable.</li>
+          <li>🧾 Manifest counts and log files provide verification evidence after a run.</li>
+          <li>🔁 Deterministic seeds and recorded versions support repeatable builds.</li>
+        </ul>
+      </li>
+      <li>🧑‍🔬 <strong>Human researchers</strong>
+        <ul>
+          <li>👀 Preview sheets and split folders make dataset quality review fast.</li>
+          <li>🧩 Multi-scale sampling and dihedral augmentation expand limited source textures.</li>
+          <li>🚧 Spatial split rules reduce leakage between training and evaluation fragments.</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <span>© 2021–2026 Yucheng Liu · AIDesign OpenToolChain 3.0.0</span>
+    <span>📚 <a href="../../Pre-Modeling/README.md">Pre-Modeling README</a> ·
+      <a href="in-modeling.html">Next: In-Modeling →</a></span>
+  </div>
+</footer>
+</body>
+</html>
