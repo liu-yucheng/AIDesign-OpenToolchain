@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workflow · AIDesign OpenToolChain</title>
+<link rel="stylesheet" href="../docs-assets/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">
+      <img src="../README-Assets/OpenToolchain-Logo-Res-512.png" alt="OpenToolChain logo">
+      <span>AIDesign OpenToolChain</span>
+    </a>
+    <nav class="site-nav" aria-label="Documentation navigation">
+      <a href="index.html">🏠 Overview</a>
+      <a class="active" aria-current="page" href="workflow.html">🔄 Workflow</a>
+      <a href="pre-modeling.html">🧪 Pre-Modeling</a>
+      <a href="in-modeling.html">🧠 In-Modeling</a>
+      <a href="post-modeling.html">🧩 Post-Modeling</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-main">
+  <section class="tool-hero">
+    <span class="tag tag-teal">🔄 Workflow</span>
+    <h1>From raw textures to reviewed image outputs.</h1>
+    <ul class="nested-list">
+      <li>🤖 <strong>Agent mode</strong>: run CLI stages, inspect JSON files, verify logs, and report evidence.</li>
+      <li>🧑‍🔬 <strong>Researcher mode</strong>: define the dataset, model, training budget, and visual
+        quality bar.</li>
+      <li>🔁 <strong>Shared contract</strong>: every stage reads and writes explicit files in known folders.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">🧪 Stage 1 · Build the dataset</h2>
+    <div class="two-column-grid">
+      <article class="card">
+        <h3>📥 Inputs and settings</h3>
+        <ul class="nested-list">
+          <li>🖼️ Large monolithic source images or source image folders.</li>
+          <li>⚙️ <code>.aid_pre_appdata/texture_dataset_config.json</code> controls the build.</li>
+          <li>🎚️ Key controls: fragment resolution, scale factors, filters, splits, and sampling.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>📦 Outputs and checks</h3>
+        <ul class="nested-list">
+          <li>📁 ImageFolder-style <code>train/</code>, <code>val/</code>, and <code>test/</code> folders.</li>
+          <li>🧾 <code>manifest.json</code> records counts, features, configuration, and tool versions.</li>
+          <li>🖼️ Optional preview sheets and a run log support quick visual review.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">🧠 Stage 2 · Train and evaluate a model</h2>
+    <div class="card-grid">
+      <article class="card">
+        <h3>🏗️ Prepare workspace</h3>
+        <ul class="nested-list">
+          <li>📁 Create a model folder with <code>aid-in &lt;family&gt; create &lt;path&gt;</code>.</li>
+          <li>⚙️ Edit <code>coords_config.json</code> for data, epochs, seeds, and generation steps.</li>
+          <li>♻️ Set <code>pretrained_model_path</code> in <code>modelers_config.json</code> when reusing weights.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>🚀 Run training</h3>
+        <ul class="nested-list">
+          <li>🎯 Select the model and dataset with <code>aid-in &lt;family&gt; model</code> and
+            <code>dataset</code>.</li>
+          <li>🧮 The context probes memory and writes <code>Training-Results/training_plan.json</code>.</li>
+          <li>📉 The session logs losses, saves checkpoints, and writes evaluation outputs.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>🖼️ Generate and export</h3>
+        <ul class="nested-list">
+          <li>🎨 Run <code>aid-in &lt;family&gt; generate</code> for image grids in
+            <code>Generation-Results/</code>.</li>
+          <li>📦 Run <code>aid-in &lt;family&gt; export &lt;path&gt;</code> for TorchScript and ONNX models.</li>
+          <li>📊 Review <code>Evaluation/evaluation_metrics.json</code> and comparison figures.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">🧩 Stage 3 · Blend outputs</h2>
+    <div class="two-column-grid">
+      <article class="card">
+        <h3>🛠️ Create and configure</h3>
+        <ul class="nested-list">
+          <li>📁 Run <code>aid-post create &lt;path&gt;</code> to copy the default blend project.</li>
+          <li>⚙️ Edit <code>blenders_config.json</code> for canvas layout, fragment counts, and gradients.</li>
+          <li>🎲 Set <code>manual_seed</code> for repeatable random choices.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>🎨 Run and inspect</h3>
+        <ul class="nested-list">
+          <li>📥 Select fragments with <code>aid-post frags &lt;path&gt;</code> and a project with
+            <code>aid-post project &lt;path&gt;</code>.</li>
+          <li>▶️ Run <code>aid-post start</code> to write blended images and logs.</li>
+          <li>🗺️ Enable fragment grids and location files when traceability matters.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">⌨️ Command recipe</h2>
+    <div class="code-panel">
+<pre><code># 🧪 Build the dataset
+cd Pre-Modeling
+uv sync
+uv run aid-pre help
+uv run aid-pre texture-dataset
+
+# 🧠 Create and train a model family (example: DiT)
+cd ../In-Modeling
+uv sync
+uv run aid-in dit create ../Training/dit_res-64_run
+# ♻️ Set pretrained_model_path in the target modelers_config.json
+uv run aid-in dit model ../Training/dit_res-64_run
+uv run aid-in dit dataset ../Datasets/res-64_run/train
+uv run aid-in dit train
+uv run aid-in dit generate
+uv run aid-in dit export ../Exports/dit_res-64_run
+
+# 🧩 Blend generated or extracted fragments
+cd ../Post-Modeling
+uv sync
+uv run aid-post create ../Training/blend_run
+uv run aid-post frags ../Training/dit_res-64_run/Generation-Results
+uv run aid-post project ../Training/blend_run
+uv run aid-post start</code></pre>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">🧾 Handoff contracts</h2>
+    <ul class="nested-list">
+      <li>🤖 <strong>Agent handoff</strong>
+        <ul>
+          <li>✅ Run the required command and capture stdout, stderr, and the log path.</li>
+          <li>✅ Verify expected output folders and manifest, plan, metric, or state files.</li>
+          <li>✅ Report exact counts, seeds, versions, durations, and failures without guessing.</li>
+          <li>✅ Keep user datasets and model folders intact unless the task requests changes.</li>
+        </ul>
+      </li>
+      <li>🧑‍🔬 <strong>Researcher review</strong>
+        <ul>
+          <li>👀 Inspect dataset preview sheets and split balance.</li>
+          <li>👀 Review training losses, evaluation figures, and generated grids.</li>
+          <li>👀 Decide whether to continue, adjust configuration, or export and blend.</li>
+        </ul>
+      </li>
+      <li>🔁 <strong>Shared reproducibility record</strong>
+        <ul>
+          <li>📌 Keep configuration files, seeds, tool versions, and log files with outputs.</li>
+          <li>📌 Preserve runnable commands and timestamps for later comparison.</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <span>© 2021–2026 Yucheng Liu · AIDesign OpenToolChain 3.0.0</span>
+    <span>📚 <a href="index.html">Back to overview</a></span>
+  </div>
+</footer>
+</body>
+</html>

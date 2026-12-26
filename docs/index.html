@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIDesign OpenToolChain · Documentation</title>
+<link rel="stylesheet" href="../docs-assets/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">
+      <img src="../README-Assets/OpenToolchain-Logo-Res-512.png" alt="OpenToolChain logo">
+      <span>AIDesign OpenToolChain</span>
+    </a>
+    <nav class="site-nav" aria-label="Documentation navigation">
+      <a class="active" aria-current="page" href="index.html">🏠 Overview</a>
+      <a href="workflow.html">🔄 Workflow</a>
+      <a href="pre-modeling.html">🧪 Pre-Modeling</a>
+      <a href="in-modeling.html">🧠 In-Modeling</a>
+      <a href="post-modeling.html">🧩 Post-Modeling</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero-section">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">AIDesign OpenToolChain · Version 3.0.0</span>
+        <h1>Train image generation models from dataset to blended output.</h1>
+        <ul class="nested-list">
+          <li>🧪 <strong>Pre-Modeling</strong> builds clean, multi-scale, augmented texture datasets.</li>
+          <li>🧠 <strong>In-Modeling</strong> trains GAN, DDPM, DiT, and FM models with evaluation and export.</li>
+          <li>🧩 <strong>Post-Modeling</strong> blends learned image fragments into final composite images.</li>
+          <li>🤝 <strong>Shared design</strong> serves both AI agents and human AI researchers.</li>
+        </ul>
+        <div class="button-row">
+          <a class="button button-primary" href="workflow.html">🔄 See the workflow</a>
+          <a class="button button-secondary" href="in-modeling.html">🧠 Explore In-Modeling</a>
+        </div>
+      </div>
+      <div class="hero-logo-card">
+        <img src="../README-Assets/OpenToolchain-Logo-Res-512.png" alt="OpenToolChain emblem">
+        <span>Free software for open AI research</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-main">
+    <section class="section">
+      <h2 class="section-heading">🧭 Reorganized toolchain at a glance</h2>
+      <div class="card-grid">
+        <article class="card">
+          <span class="tag tag-teal">🧪 Pre-Modeling</span>
+          <h3><code>aid-pre</code></h3>
+          <ul class="nested-list">
+            <li>🗂️ Builds one dataset from large source images or folders.</li>
+            <li>🔍 Applies enhancement, quality filters, and vein-rich sampling.</li>
+            <li>🧱 Writes disjoint train, validation, and test splits.</li>
+            <li>🔄 Saves dihedral variants plus previews and a manifest.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag tag-blue">🧠 In-Modeling</span>
+          <h3><code>aid-in</code></h3>
+          <ul class="nested-list">
+            <li>🏗️ Creates model workspaces for GAN, DDPM, DiT, and FM.</li>
+            <li>♻️ Reuses compatible pre-trained weights across resolutions.</li>
+            <li>🧮 Plans GPU, CPU, and SSD memory offloading automatically.</li>
+            <li>📈 Logs losses, evaluation metrics, previews, and exported models.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag tag-amber">🧩 Post-Modeling</span>
+          <h3><code>aid-post</code></h3>
+          <ul class="nested-list">
+            <li>🖼️ Arranges image fragments on configurable canvases.</li>
+            <li>🎛️ Controls random selection, flipping, rotation, and gradients.</li>
+            <li>🗺️ Saves optional fragment grids and source-location records.</li>
+            <li>📝 Writes blended images and session logs to the project folder.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-heading">🎯 One pipeline · two audiences</h2>
+      <div class="two-column-grid">
+        <article class="card">
+          <h3>🤖 For AI agents</h3>
+          <ul class="nested-list">
+            <li>⌨️ Stable CLI entry points: <code>aid-pre</code>, <code>aid-in</code>, and <code>aid-post</code>.</li>
+            <li>📄 JSON configurations keep inputs, outputs, and seeds inspectable.</li>
+            <li>🧾 Manifests, logs, and metric files give verifiable run evidence.</li>
+            <li>🧠 Training forecasts expose memory plans and estimated runtimes.</li>
+            <li>♻️ Pre-trained weight reuse turns large upgrades into short fine-tuning runs.</li>
+            <li>🧪 Test suites and explicit status files support automated checks.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>🧑‍🔬 For human AI researchers</h3>
+          <ul class="nested-list">
+            <li>🧭 Clear stage boundaries match dataset, training, and output work.</li>
+            <li>🧠 Four model families share one In-Modeling command structure.</li>
+            <li>📊 Loss curves, histograms, and evaluation metrics speed up review.</li>
+            <li>📦 ONNX and TorchScript export move models into other software.</li>
+            <li>🧩 Blend projects turn generated fragments into inspectable images.</li>
+            <li>🔁 Reproducible configs and seeds make experiments repeatable.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-heading">🔄 End-to-end image generation pipeline</h2>
+      <div class="pipeline-grid">
+        <article class="pipeline-step">
+          <h3>🧪 Prepare</h3>
+          <ul class="nested-list">
+            <li>📥 Point <code>aid-pre</code> at source textures.</li>
+            <li>✂️ Extract, enhance, filter, split, and augment fragments.</li>
+            <li>📦 Publish an ImageFolder dataset with a manifest.</li>
+          </ul>
+        </article>
+        <article class="pipeline-step">
+          <h3>🧠 Train</h3>
+          <ul class="nested-list">
+            <li>🏗️ Create or prepare a model workspace.</li>
+            <li>♻️ Start from res-32 pre-trained weights when available.</li>
+            <li>🧮 Train within the planned GPU, CPU, or SSD memory budget.</li>
+            <li>🖼️ Generate samples and export TorchScript and ONNX files.</li>
+          </ul>
+        </article>
+        <article class="pipeline-step">
+          <h3>🧩 Compose</h3>
+          <ul class="nested-list">
+            <li>🎨 Select generated or extracted fragments.</li>
+            <li>🧱 Blend fragments with configurable counts and gradients.</li>
+            <li>📁 Save final images, optional grids, and logs.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="proof-panel">
+        <h2 class="section-heading">📌 Recorded proof point · 2026-12-26</h2>
+        <p>Six res-64 models fine-tuned from res-32 pre-trained weights across two datasets.</p>
+        <div class="proof-grid">
+          <div class="proof-stat">
+            <strong>11.26M</strong>
+            <span>DDPM parameters reused per model</span>
+          </div>
+          <div class="proof-stat">
+            <strong>11.74M</strong>
+            <span>DiT and FM parameters reused per model</span>
+          </div>
+          <div class="proof-stat">
+            <strong>5–6</strong>
+            <span>fine-tuning epochs per model</span>
+          </div>
+          <div class="proof-stat">
+            <strong>5h11m</strong>
+            <span>total training time for all six models</span>
+          </div>
+        </div>
+        <ul class="nested-list">
+          <li>⏱️ y005 batch: 2h21m training time · inside the 3h30m budget.</li>
+          <li>⏱️ d188 batch: 2h50m training time · inside the 3h30m budget.</li>
+          <li>📉 Validation losses decreased for all six fine-tuned models.</li>
+          <li>⚠️ Cross-resolution comparisons are indicative; a scratch res-64 control remains future work.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-heading">🖼️ Training result gallery</h2>
+      <div class="media-grid">
+        <article class="media-card">
+          <img src="../docs-assets/evaluation-ddpm-res64.png"
+            alt="DDPM res-64 training versus generated comparison">
+          <div class="media-card-body">
+            <h3>🌫️ DDPM · res-64</h3>
+            <ul class="nested-list">
+              <li>📂 <code>ddpm_res-64_y005_20261226-1</code></li>
+              <li>📉 Validation 0.0726 → 0.0341 over 5 epochs.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="media-card">
+          <img src="../docs-assets/evaluation-dit-res64.png"
+            alt="DiT res-64 training versus generated comparison">
+          <div class="media-card-body">
+            <h3>🌀 DiT · res-64</h3>
+            <ul class="nested-list">
+              <li>📂 <code>dit_res-64_d188_20261226-5</code></li>
+              <li>📉 Validation 0.2802 → 0.2761 over 6 epochs.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="media-card">
+          <img src="../docs-assets/evaluation-fm-res64.png"
+            alt="FM res-64 training versus generated comparison">
+          <div class="media-card-body">
+            <h3>🌊 FM · res-64</h3>
+            <ul class="nested-list">
+              <li>📂 <code>fm_res-64_d188_20261226-6</code></li>
+              <li>📉 Validation 0.2777 → 0.1733 over 6 epochs.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-heading">🧭 Explore the toolchain</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>🧪 Pre-Modeling</h3>
+          <ul class="nested-list">
+            <li>📥 Dataset building workflow and configuration groups.</li>
+            <li>🔍 Enhancement, filtering, splitting, and augmentation features.</li>
+          </ul>
+          <p><a href="pre-modeling.html">Open Pre-Modeling guide →</a></p>
+        </article>
+        <article class="card">
+          <h3>🧠 In-Modeling</h3>
+          <ul class="nested-list">
+            <li>🏗️ GAN, DDPM, DiT, and FM command structure.</li>
+            <li>♻️ Pre-trained reuse, offloading, evaluation, and export.</li>
+          </ul>
+          <p><a href="in-modeling.html">Open In-Modeling guide →</a></p>
+        </article>
+        <article class="card">
+          <h3>🧩 Post-Modeling</h3>
+          <ul class="nested-list">
+            <li>🖼️ Blend project creation and fragment selection.</li>
+            <li>🎛️ Gradient blending, outputs, and reproducibility controls.</li>
+          </ul>
+          <p><a href="post-modeling.html">Open Post-Modeling guide →</a></p>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <span>© 2021–2026 Yucheng Liu · AIDesign OpenToolChain 3.0.0</span>
+    <span>📚 Static documentation in <code>OpenToolChain/docs/</code></span>
+  </div>
+</footer>
+</body>
+</html>

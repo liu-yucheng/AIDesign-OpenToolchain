@@ -100,13 +100,15 @@ A subagent that writes one of those languages follows that section of the guide.
 ## Repository conventions
 
 - This repository is the AIDesign-OpenToolChain collection and overview page for the AIDesign applications.
-- The repository contains `README.md` and `README-Assets/`.
+- The repository contains `README.md`, `README-Assets/`, the documentation website in `docs/`, and its assets in
+  `docs-assets/`.
   It does not contain Python source code, so it has no `pyproject.toml` or `.venv` environment.
-- The collection contains three applications: AIDesign-Widgets, AIDesign-GAN, and AIDesign-Blend.
+- The collection contains three applications: AIDesign-Pre-Modeling, AIDesign-In-Modeling, and AIDesign-Post-Modeling.
   Each application uses `uv` and Python 3.12 in its own repository.
 - Keep the application version in `README.md` consistent with the released version.
-- Keep the links to the application repositories and licenses valid.
-- `docs/` is not present because this repository has no Python code.
+- Keep the links to the application repositories, documentation pages, and licenses valid.
+- `docs/` holds the static documentation website starting at `docs/index.html`.
+- `docs-assets/` holds the website stylesheet and training result images.
 - `AGENTS.md`, `CLAUDE.md`, and `__styles__/` are tracked in Git.
 - Use `gbu` for the release workflow when the task asks for a release.
 - Never report a result that the output files do not support.
@@ -117,10 +119,14 @@ Use these terms consistently.
 Do not expand them in every sentence.
 
 - OpenToolChain: the AIDesign open toolchain collection.
-- AIDesign-Widgets: the application for preprocessing AI training datasets.
-- AIDesign-GAN: the application for creating, training, and exporting GAN models.
-- AIDesign-Blend: the application for postprocessing AI training results.
+- Pre-Modeling: the application for preprocessing texture datasets with the `aid-pre` command.
+- In-Modeling: the application for creating, training, generating from, and exporting GAN, DDPM, DiT, and FM models
+  with the `aid-in` command.
+- Post-Modeling: the application for blending image fragments into composite images with the `aid-post` command.
 - GAN: generative adversarial network.
+- DDPM: denoising diffusion probabilistic model.
+- DiT: Diffusion Transformer.
+- FM: flow matching.
 - API: application programming interface.
 - CLI: command line interface.
 

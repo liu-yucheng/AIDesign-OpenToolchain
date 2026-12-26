@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In-Modeling · AIDesign OpenToolChain</title>
+<link rel="stylesheet" href="../docs-assets/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">
+      <img src="../README-Assets/OpenToolchain-Logo-Res-512.png" alt="OpenToolChain logo">
+      <span>AIDesign OpenToolChain</span>
+    </a>
+    <nav class="site-nav" aria-label="Documentation navigation">
+      <a href="index.html">🏠 Overview</a>
+      <a href="workflow.html">🔄 Workflow</a>
+      <a href="pre-modeling.html">🧪 Pre-Modeling</a>
+      <a class="active" aria-current="page" href="in-modeling.html">🧠 In-Modeling</a>
+      <a href="post-modeling.html">🧩 Post-Modeling</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-main">
+  <section class="tool-hero">
+    <span class="tag tag-blue">🧠 In-Modeling · <code>aid-in</code></span>
+    <h1>Create, train, evaluate, and export image generation models.</h1>
+    <ul class="nested-list">
+      <li>🎯 <strong>Purpose</strong>: one command family for GAN, DDPM, DiT, and FM model work.</li>
+      <li>📦 <strong>Package</strong>: <code>aid_in</code> · Python 3.12 · PyTorch · managed by <code>uv</code>.</li>
+      <li>🚪 <strong>Entry point</strong>: <code>uv run aid-in &lt;gan|ddpm|dit|fm&gt; &lt;command&gt; ...</code>.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">🏗️ Model families</h2>
+    <div class="card-grid">
+      <article class="card">
+        <span class="tag tag-teal">🌐 GAN</span>
+        <ul class="nested-list">
+          <li>🧱 Weighted layer shortcut residual generator and discriminator.</li>
+          <li>⚔️ Alternating SGD, predictive, and fair predictive algorithms.</li>
+          <li>🖼️ Maps 8 by 8 noise to 64 by 64 RGB images.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="tag tag-blue">🌫️ DDPM</span>
+        <ul class="nested-list">
+          <li>🧱 Weighted layer shortcut residual U-Net denoiser.</li>
+          <li>📉 Simplified noise-prediction objective with cosine schedule.</li>
+          <li>🔁 Reverse diffusion sampling with configurable steps.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="tag tag-blue">🌀 DiT</span>
+        <ul class="nested-list">
+          <li>🧩 MDT encoder-decoder transformer with AdaLN-Zero and Attention Residuals.</li>
+          <li>🎚️ Continuous-time score matching with Karras preconditioning.</li>
+          <li>🧭 Deterministic DDIM sampling.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="tag tag-amber">🌊 FM</span>
+        <ul class="nested-list">
+          <li>🧩 MDT velocity predictor for optimal-transport flow matching.</li>
+          <li>⏱️ Logit-normal time sampling, Euler or Heun ODE solvers.</li>
+          <li>🪞 EMA weights and cosine learning rate with warmup.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="tag tag-teal">♻️ Pre-trained reuse</span>
+        <ul class="nested-list">
+          <li>📦 Load compatible tensors by name and shape from a trained model folder.</li>
+          <li>🪞 Pair raw and EMA weights with <code>auto</code> mode.</li>
+          <li>📍 Keep the target resolution position embedding on shape mismatch.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="tag tag-amber">🧮 Memory planning</span>
+        <ul class="nested-list">
+          <li>📊 Forecasts peak GPU, CPU, and SSD usage before training.</li>
+          <li>🧰 Chooses GPU residency, activation checkpointing, or CPU/SSD offloading.</li>
+          <li>⏱️ Estimates training time and writes <code>training_plan.json</code>.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">⌨️ Shared command surface</h2>
+    <ul class="nested-list">
+      <li>🧭 <strong>Help and info</strong>
+        <ul>
+          <li><code>aid-in help</code>, <code>aid-in info</code>, and <code>aid-in &lt;family&gt; help</code>.</li>
+        </ul>
+      </li>
+      <li>📁 <strong>Workspace and selection</strong>
+        <ul>
+          <li><code>create &lt;path&gt;</code>, <code>model &lt;path&gt;</code>,
+            <code>dataset &lt;path&gt;</code>, and <code>status</code>.</li>
+        </ul>
+      </li>
+      <li>🧠 <strong>Training and sampling</strong>
+        <ul>
+          <li><code>train</code> runs configured sessions and writes checkpoints and evaluation results.</li>
+          <li><code>generate</code> samples image grids into <code>Generation-Results/</code>.</li>
+        </ul>
+      </li>
+      <li>📦 <strong>Export and reset</strong>
+        <ul>
+          <li><code>export &lt;path&gt;</code> writes TorchScript and ONNX models with previews.</li>
+          <li><code>reset</code> restores default app data and statuses.</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">♻️ Pre-trained fine-tuning recipe</h2>
+    <div class="code-panel">
+<pre><code>cd In-Modeling
+uv sync
+uv run aid-in dit create ../Training/dit_target
+# ⚙️ In modelers_config.json under denoiser:
+#    "pretrained_model_path": "../dit_source"
+#    "pretrained_weight_type": "auto"
+uv run aid-in dit model ../Training/dit_target
+uv run aid-in dit dataset ../Datasets/res-64_target/train
+uv run aid-in dit train
+uv run aid-in dit generate
+uv run aid-in dit export ../Exports/dit_target</code></pre>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">📈 Evaluation and evidence</h2>
+    <ul class="nested-list">
+      <li>📉 <strong>Per-epoch outputs</strong>
+        <ul>
+          <li>Loss plots, generated previews, and current/previous checkpoints.</li>
+          <li>State, optimizer, and coordinator files in <code>model_saves/</code>.</li>
+        </ul>
+      </li>
+      <li>📊 <strong>Evaluation folder</strong>
+        <ul>
+          <li><code>training_vs_generated_25_5x5.png</code> for visual comparison.</li>
+          <li><code>evaluation_metrics.json</code> and CSV for pixel, histogram, and channel statistics.</li>
+          <li><code>training_vs_generated_histograms.png</code> for distribution comparison.</li>
+        </ul>
+      </li>
+      <li>🧾 <strong>Run evidence</strong>
+        <ul>
+          <li><code>log.txt</code> records configuration, pre-trained reuse report, losses, and durations.</li>
+          <li><code>training_plan.json</code> records memory plan and runtime forecast details.</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">🤝 Why it helps</h2>
+    <ul class="nested-list">
+      <li>🤖 <strong>AI agents</strong>
+        <ul>
+          <li>⌨️ One CLI pattern works across four model families.</li>
+          <li>📄 JSON configs and status files make every step scriptable and auditable.</li>
+          <li>♻️ Pre-trained reuse lets agents attempt larger models inside tight time budgets.</li>
+          <li>🧮 Forecasts and logs expose memory and runtime constraints before long runs.</li>
+        </ul>
+      </li>
+      <li>🧑‍🔬 <strong>Human researchers</strong>
+        <ul>
+          <li>🔬 Compare model families with shared configs, metrics, and output layout.</li>
+          <li>🖼️ Inspect sample grids and evaluation figures without extra tooling.</li>
+          <li>📦 Export deployment-ready models for other software products.</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <span>© 2021–2026 Yucheng Liu · AIDesign OpenToolChain 3.0.0</span>
+    <span>📚 <a href="../../In-Modeling/README.md">In-Modeling README</a> ·
+      <a href="post-modeling.html">Next: Post-Modeling →</a></span>
+  </div>
+</footer>
+</body>
+</html>
