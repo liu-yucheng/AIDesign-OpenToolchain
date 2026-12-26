@@ -19,7 +19,7 @@ The lower-left to upper-right diagonal abstracts and approximates typical GAN mo
 
 # Application Collection Version
 
-- Latest version: `3.0.0`
+- Latest version: `3.0.1`
 
 # Overview
 
@@ -29,11 +29,12 @@ The lower-left to upper-right diagonal abstracts and approximates typical GAN mo
 - 🧩 **Post-Modeling**: blends image fragments into final composite images.
 - 🤝 **Shared goal**: help AI agents and human AI researchers train image generation models with less friction.
 - 📚 **Documentation website**: [`docs/index.html`](docs/index.html) demonstrates the complete toolchain.
-- 🖼️ **Website assets**: [`docs-assets/`](docs-assets/) holds the stylesheet and training result figures.
+- 🖼️ **Website assets**: [`docs/docs-assets/`](docs/docs-assets/) holds the stylesheet, logo, and
+  training result figures.
 
 # Reorganized Toolchain
 
-- 🧪 **[Pre-Modeling](../Pre-Modeling/README.md)** · `aid-pre`
+- 🧪 **[Pre-Modeling](https://github.com/liu-yucheng/AIDesign-Pre-Modeling)** · `aid-pre`
   - 🎯 **Role**: texture dataset preprocessing, feature engineering, and augmentation.
   - 🛠️ **Entry point**: `uv run aid-pre <command> ...`.
   - 📥 **Inputs**: large monolithic source images or folders.
@@ -45,7 +46,7 @@ The lower-left to upper-right diagonal abstracts and approximates typical GAN mo
     - Vein-rich stratified sampling and disjoint train, validation, and test blocks.
     - Dihedral augmentation with all eight symmetry variants for training fragments.
   - 📦 **Outputs**: ImageFolder split folders, preview sheets, `manifest.json`, and logs.
-- 🧠 **[In-Modeling](../In-Modeling/README.md)** · `aid-in`
+- 🧠 **[In-Modeling](https://github.com/liu-yucheng/AIDesign-In-Modeling)** · `aid-in`
   - 🎯 **Role**: model workspace creation, training, generation, and export.
   - 🛠️ **Entry point**: `uv run aid-in <gan|ddpm|dit|fm> <command> ...`.
   - 🏗️ **Model families**: GAN, DDPM, DiT, and FM with unified commands.
@@ -54,7 +55,7 @@ The lower-left to upper-right diagonal abstracts and approximates typical GAN mo
   - 📊 **Evaluation**: loss curves, comparison figures, metrics JSON, CSV, and histograms.
   - 🖼️ **Generation**: sample image grids with each model family sampler.
   - 📦 **Export**: TorchScript and ONNX models with previews and configuration copies.
-- 🧩 **[Post-Modeling](../Post-Modeling/README.md)** · `aid-post`
+- 🧩 **[Post-Modeling](https://github.com/liu-yucheng/AIDesign-Post-Modeling)** · `aid-post`
   - 🎯 **Role**: blend image fragments into final composite images.
   - 🛠️ **Entry point**: `uv run aid-post <command> ...`.
   - 🎛️ **Workflow**: `create`, `frags`, `project`, `start`, and `status`.
