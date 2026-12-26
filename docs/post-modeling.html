@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-Modeling · AIDesign OpenToolChain</title>
+<link rel="stylesheet" href="../docs-assets/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">
+      <img src="../README-Assets/OpenToolchain-Logo-Res-512.png" alt="OpenToolChain logo">
+      <span>AIDesign OpenToolChain</span>
+    </a>
+    <nav class="site-nav" aria-label="Documentation navigation">
+      <a href="index.html">🏠 Overview</a>
+      <a href="workflow.html">🔄 Workflow</a>
+      <a href="pre-modeling.html">🧪 Pre-Modeling</a>
+      <a href="in-modeling.html">🧠 In-Modeling</a>
+      <a class="active" aria-current="page" href="post-modeling.html">🧩 Post-Modeling</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-main">
+  <section class="tool-hero">
+    <span class="tag tag-amber">🧩 Post-Modeling · <code>aid-post</code></span>
+    <h1>Blend image fragments into final compositions.</h1>
+    <ul class="nested-list">
+      <li>🎯 <strong>Purpose</strong>: arrange fragments on configurable canvases with smooth gradients.</li>
+      <li>📦 <strong>Package</strong>: <code>aid_post</code> · Python 3.12 · managed by <code>uv</code>.</li>
+      <li>🚪 <strong>Entry point</strong>: <code>uv run aid-post &lt;command&gt; ...</code>.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">🎛️ Blending capabilities</h2>
+    <div class="card-grid">
+      <article class="card">
+        <h3>🧱 Canvas layout</h3>
+        <ul class="nested-list">
+          <li>📐 Configurable fragment resolution and horizontal/vertical counts.</li>
+          <li>🔲 Supports square and rectangular fragment overrides.</li>
+          <li>🎨 Resamples fragments to fit the configured target size.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>🎲 Random controls</h3>
+        <ul class="nested-list">
+          <li>🎯 Optional manual random seed.</li>
+          <li>🔀 Random fragment selection with duplicate avoidance.</li>
+          <li>🪞 Random flipping and 180-degree rotation.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>🌈 Gradient blending</h3>
+        <ul class="nested-list">
+          <li>📈 Linear unity gradient by default.</li>
+          <li>🧮 Custom one-variable polynomial gradient from coefficients and exponents.</li>
+          <li>🖼️ Smooth transitions between adjacent fragment blocks.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">🛠️ Session workflow</h2>
+    <div class="code-panel">
+<pre><code>cd Post-Modeling
+uv sync
+uv run aid-post help
+uv run aid-post create ../Training/blend_target
+uv run aid-post frags ../Training/fragments
+uv run aid-post project ../Training/blend_target
+# ⚙️ Edit blenders_config.json when needed
+uv run aid-post start
+uv run aid-post status</code></pre>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">📦 Project outputs</h2>
+    <ul class="nested-list">
+      <li>🖼️ <strong>Blended images</strong>
+        <ul>
+          <li><code>Blended-From-&lt;source&gt;-Time-&lt;time&gt;.jpg</code> in the project folder.</li>
+        </ul>
+      </li>
+      <li>🗺️ <strong>Traceability files</strong>
+        <ul>
+          <li>Optional fragment grid image with configurable padding.</li>
+          <li>Optional fragment location record with source image coordinates.</li>
+        </ul>
+      </li>
+      <li>📝 <strong>Logs</strong>
+        <ul>
+          <li><code>log.txt</code> records parsed configuration, fragment details, and progress messages.</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">🤝 Why it helps</h2>
+    <ul class="nested-list">
+      <li>🤖 <strong>AI agents</strong>
+        <ul>
+          <li>📄 Project configs and command statuses make blending repeatable and scriptable.</li>
+          <li>🧾 Outputs and logs confirm the expected files after each run.</li>
+          <li>🎲 Seeds control randomized fragment selection when tests need stable results.</li>
+        </ul>
+      </li>
+      <li>🧑‍🔬 <strong>Human researchers</strong>
+        <ul>
+          <li>🧩 Turn generated fragments into larger composite images for inspection or showcase.</li>
+          <li>🎚️ Tune fragment density, resolution, blending, and randomness in one JSON file.</li>
+          <li>🔍 Inspect fragment locations and optional grids to understand each composition.</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <span>© 2021–2026 Yucheng Liu · AIDesign OpenToolChain 3.0.0</span>
+    <span>📚 <a href="../../Post-Modeling/README.md">Post-Modeling README</a> ·
+      <a href="index.html">Back to overview</a></span>
+  </div>
+</footer>
+</body>
+</html>
